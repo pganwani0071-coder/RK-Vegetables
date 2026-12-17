@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Potato",
+    "hi": "आलू",
+    "price": 30,
+    "unit": "kg",
+    "emoji": "🥔",
+    "cat": "Daily",
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Onion",
+    "hi": "प्याज़",
+    "price": 60,
+    "unit": "kg",
+    "emoji": "🧅",
+    "cat": "Daily",
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Tomato",
+    "hi": "टमाटर",
+    "price": 30,
+    "unit": "kg",
+    "emoji": "🍅",
+    "cat": "Daily",
+    "active": true
+  },
+  {
+    "id": 9,
+    "name": "Coriander",
+    "hi": "धनिया",
+    "price": 20,
+    "unit": "bunch",
+    "emoji": "🌿",
+    "cat": "Leafy",
+    "active": true
+  },
+  {
+    "id": 10,
+    "name": "Lemon",
+    "hi": "नींबू",
+    "price": 5,
+    "unit": "piece",
+    "emoji": "🍋",
+    "cat": "Others",
+    "active": true
+  }
+]
