@@ -1,256 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#176b3a">
-<meta name="description" content="Order fresh vegetables from RK Vegetables, Nadiad. Delivery within and beyond 5 km with transparent charges.">
-<title>RK Vegetables | Freshness at Your Doorstep</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#176b3a">
+<meta name="description" content="Order fresh vegetables from RK Vegetables, Nadiad."><title>RK Vegetables | Freshness at Your Doorstep</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-:root{--green:#176b3a;--green2:#238b4c;--light:#eff8ef;--ink:#193326;--muted:#66766d;--line:#e1ebe3;--gold:#f4bd43}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fbfdfb}
-header{background:linear-gradient(120deg,#12572f,#258a4b);color:white;padding:22px 16px 28px}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:25px}
-.brand h1{font-size:22px;margin:0}.brand small{opacity:.86}
-.cart-pill{border:1px solid #ffffff70;border-radius:30px;padding:9px 13px;font-weight:700}
-.hero{padding:34px 0 10px;max-width:680px}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 12px}.hero p{margin:0 0 18px;color:#e6f5e9;font-size:16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:7px 11px;font-size:13px}
-.notice{background:#fff8e7;border:1px solid #f2dfac;color:#654c12;padding:12px 14px;border-radius:12px;margin:18px auto;font-size:13px}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 14px;flex-wrap:wrap}
-.search{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:white}
-.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;color:var(--ink);cursor:pointer}.filter.active{background:var(--green);color:white;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 3px 12px #163e2010;display:flex;flex-direction:column}
-.pic{height:112px;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:54px}
-.card h3{font-size:16px;margin:11px 0 3px}.sub{font-size:12px;color:var(--muted)}.price{font-weight:800;margin:9px 0 10px}.price span{font-size:12px;font-weight:500;color:var(--muted)}
-.add{margin-top:auto;border:0;background:var(--green);color:white;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}.add:hover,.primary:hover{background:#10532e}
-.qty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.qty button{width:34px;height:34px;border:0;border-radius:9px;background:var(--light);color:var(--green);font-size:20px;font-weight:800;cursor:pointer}.qty strong{font-size:14px}
-section{margin:26px 0}.section-title{font-size:21px;margin:0 0 12px}
-.checkout{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px #163e200c}
-.empty{color:var(--muted);font-size:14px;padding:8px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.totals{display:flex;justify-content:space-between;padding:8px 0}.grand{font-size:19px;font-weight:800;border-top:1px solid var(--line);margin-top:5px;padding-top:13px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.fields input,.fields textarea,.fields select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:white}.fields textarea{grid-column:1/-1;min-height:75px;resize:vertical}
-.primary{width:100%;border:0;background:var(--green);color:white;border-radius:12px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
-.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}
-footer{background:#123e27;color:#e5f3e8;padding:25px 0;margin-top:35px;font-size:13px}footer a{color:#fff}
-@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px}.pic{height:94px;font-size:45px}.brand h1{font-size:19px}.hero{padding-top:27px}.fields{grid-template-columns:1fr}.fields textarea{grid-column:auto}}
-@media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.pic{height:80px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand"><div class="logo">🥬</div><div><h1>RK Vegetables</h1><small>Nadiad, Gujarat</small></div></div>
-      <div class="cart-pill">🛒 Cart: <span id="cartCount">0</span></div>
-    </div>
-    <div class="hero">
-      <h2>Fresh vegetables.<br>At your doorstep.</h2>
-      <p>Roz ki taazi sabzi, ab ghar baithe order karein. Freshness you can trust!</p>
-      <div class="tags"><span class="tag">🚚 Free delivery within 5 km on orders ₹99+</span><span class="tag">₹20 fee below ₹99</span><span class="tag">📲 WhatsApp ordering</span></div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <div class="notice">📍 Delivery is calculated from our shop location. Orders below ₹99 have a ₹20 base delivery fee. Orders of ₹99 or more get free delivery within 5 km. Beyond 5 km, add ₹10 for each additional kilometre (rounded up).</div>
-  <div class="toolbar">
-    <input class="search" id="search" type="search" placeholder="Search vegetables..." aria-label="Search vegetables">
-    <div class="filters" id="filters">
-      <button class="filter active" data-cat="All">All</button>
-      <button class="filter" data-cat="Daily">Daily</button>
-      <button class="filter" data-cat="Leafy">Leafy</button>
-      <button class="filter" data-cat="Others">Others</button>
-    </div>
-  </div>
-  <div class="grid" id="products"></div>
-
-  <section id="checkout">
-    <h2 class="section-title">Your basket & checkout</h2>
-    <div class="checkout">
-      <div id="cartItems" class="empty">Your basket is empty. Add some fresh vegetables!</div>
-      <div class="totals"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
-      <div class="totals"><span>Delivery distance</span><strong id="distance">Not provided</strong></div>
-      <div class="totals"><span>Delivery charge</span><strong id="delivery">₹0</strong></div>
-      <div class="totals grand"><span>Final payable</span><strong id="total">₹0</strong></div>
-      <div class="fields">
-        <input id="customer" placeholder="Your name *" autocomplete="name">
-        <input id="phone" placeholder="Your mobile number *" inputmode="tel" autocomplete="tel">
-        <input id="address" placeholder="Full delivery address *" style="grid-column:1/-1" autocomplete="street-address">
-        <button type="button" class="filter" style="grid-column:1/-1" onclick="getCustomerLocation()">📍 Share delivery location to calculate distance</button>
-        <p id="locationStatus" class="hint" style="grid-column:1/-1;margin:0">Share your delivery location to calculate the exact radius-based charge.</p>
-        <input id="landmark" placeholder="Landmark / area (optional)" style="grid-column:1/-1">
-        <select id="payment"><option value="Cash on delivery">Cash on delivery</option><option value="UPI on delivery">UPI on delivery</option></select>
-        <textarea id="notes" placeholder="Any special instructions? (optional)"></textarea>
-      </div>
-      <button class="primary" onclick="placeOrder()">Place order on WhatsApp</button>
-      <p class="hint">Distance is calculated in a straight line from the shop pin. Beyond 5 km, each started additional kilometre costs ₹10. Orders below ₹99 have an additional ₹20 base fee. Prices shown are sample launch prices—update them before publishing. Your order opens WhatsApp; press Send to submit.</p>
-    </div>
-  </section>
-</main>
+:root{--green:#176b3a;--light:#eff8ef;--ink:#193326;--muted:#66766d;--line:#e1ebe3}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fbfdfb}header{background:linear-gradient(120deg,#12572f,#258a4b);color:white;padding:22px 16px 28px}.wrap{max-width:1080px;margin:auto;padding:0 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0}.brand small{opacity:.86}.cart-pill{border:1px solid #ffffff70;border-radius:30px;padding:9px 13px;font-weight:700}.hero{padding:34px 0 10px;max-width:680px}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 12px}.hero p{margin:0 0 18px;color:#e6f5e9}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:7px 11px;font-size:13px}.notice{background:#fff8e7;border:1px solid #f2dfac;color:#654c12;padding:12px 14px;border-radius:12px;margin:18px auto;font-size:13px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 14px;flex-wrap:wrap}.search{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:white}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;color:var(--ink);cursor:pointer}.filter.active{background:var(--green);color:white;border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 3px 12px #163e2010;display:flex;flex-direction:column}.pic{height:100px;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:50px}.card h3{font-size:16px;margin:11px 0 3px}.sub{font-size:12px;color:var(--muted)}.price{font-weight:800;margin:9px 0 10px}.price span{font-size:12px;font-weight:500;color:var(--muted)}.add,.primary{border:0;background:var(--green);color:white;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}.add{margin-top:auto}.add:hover,.primary:hover{background:#10532e}.qty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.qty button{width:34px;height:34px;border:0;border-radius:9px;background:var(--light);color:var(--green);font-size:20px;font-weight:800;cursor:pointer}section{margin:26px 0}.section-title{font-size:21px;margin:0 0 12px}.checkout{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px #163e200c}.empty{color:var(--muted);font-size:14px;padding:8px 0}.cart-row,.totals{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}.grand{font-size:19px;font-weight:800;border-top:1px solid var(--line);margin-top:5px;padding-top:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.fields input,.fields textarea,.fields select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:white}.fields textarea{grid-column:1/-1;min-height:75px;resize:vertical}.primary{width:100%;padding:14px;font-size:16px;margin-top:14px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}#map{height:280px;border-radius:12px;border:1px solid var(--line);grid-column:1/-1;z-index:1}.location-btn{grid-column:1/-1}.map-link{color:var(--green);font-weight:700}footer{background:#123e27;color:#e5f3e8;padding:25px 0;margin-top:35px;font-size:13px}footer a{color:#fff}@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px}.pic{height:85px;font-size:42px}.brand h1{font-size:19px}.hero{padding-top:27px}.fields{grid-template-columns:1fr}.fields textarea{grid-column:auto}}@media(max-width:360px){.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">🥬</div><div><h1>RK Vegetables</h1><small>Nadiad, Gujarat</small></div></div><div class="cart-pill">🛒 Cart: <span id="cartCount">0</span></div></div><div class="hero"><h2>Fresh vegetables.<br>At your doorstep.</h2><p>Roz ki taazi sabzi, ab ghar baithe order karein. Freshness you can trust!</p><div class="tags"><span class="tag">🚚 Free delivery within 5 km on orders ₹99+</span><span class="tag">₹20 fee below ₹99</span><span class="tag">📲 WhatsApp ordering</span></div></div></div></header>
+<main class="wrap"><div class="notice">📍 Delivery is calculated from our shop location. Orders below ₹99 have a ₹20 base delivery fee. Orders of ₹99 or more get free delivery within 5 km. Beyond 5 km, add ₹10 for each additional kilometre (rounded up).</div>
+<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search vegetables / सब्ज़ियाँ खोजें..." aria-label="Search vegetables"><div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Daily">Daily</button><button class="filter" data-cat="Leafy">Leafy</button><button class="filter" data-cat="Others">Others</button></div></div><div class="grid" id="products"></div>
+<section id="checkout"><h2 class="section-title">Your basket & checkout</h2><div class="checkout"><div id="cartItems" class="empty">Your basket is empty. Add some fresh vegetables!</div><div class="totals"><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div class="totals"><span>Delivery distance</span><strong id="distance">Not provided</strong></div><div class="totals"><span>Delivery charge</span><strong id="delivery">₹0</strong></div><div class="totals grand"><span>Final payable</span><strong id="total">₹0</strong></div>
+<div class="fields"><input id="customer" placeholder="Your name *" autocomplete="name"><input id="phone" placeholder="Your mobile number *" inputmode="tel" autocomplete="tel"><input id="address" placeholder="Full delivery address *" style="grid-column:1/-1" autocomplete="street-address"><button type="button" class="filter location-btn" onclick="getCustomerLocation()">📍 Share my delivery location</button><p id="locationStatus" class="hint" style="grid-column:1/-1;margin:0">Allow location access to show your position on the map and calculate delivery charges.</p><div id="map" aria-label="Customer delivery location map"></div><p id="mapLinkWrap" class="hint" style="grid-column:1/-1;margin:0">Your Google Maps navigation link will appear here after sharing location.</p><input id="landmark" placeholder="Landmark / area (optional)" style="grid-column:1/-1"><select id="payment"><option value="Cash on delivery">Cash on delivery</option><option value="UPI on delivery">UPI on delivery</option></select><textarea id="notes" placeholder="Any special instructions? (optional)"></textarea></div><button class="primary" onclick="placeOrder()">Place order on WhatsApp</button><p class="hint">Distance is calculated in a straight line from the shop pin. Beyond 5 km, each started additional kilometre costs ₹10. Orders below ₹99 have an additional ₹20 base fee. Your order opens WhatsApp; press Send to submit.</p></div></section></main>
 <footer><div class="wrap"><strong>RK Vegetables</strong><br>Nadiad, Gujarat · Fresh vegetables delivered with care.<br>WhatsApp: <a href="https://wa.me/919773278978">+91 97732 78978</a><br><small>Website order service. Product availability and final delivery eligibility are confirmed by the shop.</small></div></footer>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const products =[
-  {
-    "id": 1,
-    "name": "Potato",
-    "hi": "आलू",
-    "price": 30,
-    "unit": "kg",
-    "emoji": "🥔",
-    "cat": "Daily"
-  },
-  {
-    "id": 2,
-    "name": "Onion",
-    "hi": "प्याज़",
-    "price": 40,
-    "unit": "kg",
-    "cat": "Daily",
-    "emoji": "🧅"
-  },
-  {
-    "id": 3,
-    "name": "Tomato",
-    "hi": "टमाटर",
-    "price": 30,
-    "unit": "kg",
-    "emoji": "🍅",
-    "cat": "Daily"
-  },
-  {
-    "id": 4,
-    "name": "Green Chilli",
-    "hi": "हरी मिर्च",
-    "price": 15,
-    "unit": "250 g",
-    "cat": "Daily",
-    "emoji": "🌶️"
-  },
-  {
-    "id": 5,
-    "name": "Coriander",
-    "hi": "धनिया",
-    "price": 15,
-    "unit": "250 g",
-    "cat": "Leafy",
-    "emoji": "🌿"
-  },
-  {
-    "id": 7,
-    "name": "Cabbage",
-    "hi": "पत्ता गोभी",
-    "price": 15,
-    "unit": "500 g",
-    "cat": "Leafy",
-    "emoji": "🥬"
-  },
-  {
-    "id": 8,
-    "name": "Tuver",
-    "hi": "तुवेर",
-    "price": 20,
-    "unit": "250 g",
-    "cat": "Daily",
-    "emoji": "🫛"
-  },
-  {
-    "id": 9,
-    "name": "Cauliflower",
-    "hi": "फूलगोभी",
-    "price": 20,
-    "unit": "500 g",
-    "cat": "Daily",
-    "emoji": "🥦"
-  },
-  {
-    "id": 10,
-    "name": "Ginger",
-    "hi": "अदरक",
-    "price": 20,
-    "unit": "250 g",
-    "cat": "Daily",
-    "emoji": "🫚"
-  },
-  {
-    "id": 11,
-    "name": "Carrot",
-    "hi": "गाजर",
-    "price": 40,
-    "unit": "kg",
-    "cat": "Daily",
-    "emoji": "🥕"
-  }
-]
-const cart = {};
-const SHOP_LAT = 22.707533;
-const SHOP_LNG = 72.856885; // Interpreted from the supplied 72856895 as 72.856895
-let customerCoords = null;
-let activeCat = "All";
-const money = n => "₹" + n.toFixed(0);
-function renderProducts(){
- const q=document.getElementById("search").value.toLowerCase();
- const shown=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&(`${p.name} ${p.hi}`).toLowerCase().includes(q));
- document.getElementById("products").innerHTML=shown.map(p=>`
- <article class="card"><div class="pic">${p.emoji}</div><h3>${p.name} <span class="sub">${p.hi}</span></h3>
- <div class="sub">Price per ${p.unit}</div><div class="price">${money(p.price)} <span>/ ${p.unit}</span></div>
- ${cart[p.id]?`<div class="qty"><button aria-label="Decrease ${p.name}" onclick="changeQty(${p.id},-1)">−</button><strong>${cart[p.id]} ${p.unit}</strong><button aria-label="Increase ${p.name}" onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" onclick="changeQty(${p.id},1)">+ Add</button>`}
- </article>`).join("");
-}
-function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderProducts();renderCart();}
-function haversineKm(lat1,lon1,lat2,lon2){
- const rad=x=>x*Math.PI/180;const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
- const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
- return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-function calculateCharges(subtotal){
- const km=customerCoords?haversineKm(SHOP_LAT,SHOP_LNG,customerCoords.lat,customerCoords.lng):null;
- const distanceFee=km!==null&&km>5?Math.ceil(km-5)*10:0;
- const lowOrderFee=subtotal>0&&subtotal<99?20:0;
- return {km,distanceFee,lowOrderFee,delivery:distanceFee+lowOrderFee,total:subtotal+distanceFee+lowOrderFee};
-}
-function renderCart(){
- const entries=products.filter(p=>cart[p.id]);const count=entries.reduce((s,p)=>s+cart[p.id],0);
- const subtotal=entries.reduce((s,p)=>s+p.price*cart[p.id],0);const charges=calculateCharges(subtotal);
- document.getElementById("cartCount").textContent=count;
- document.getElementById("subtotal").textContent=money(subtotal);
- document.getElementById("distance").textContent=charges.km===null?"Not provided":charges.km.toFixed(2)+" km";
- document.getElementById("delivery").textContent=money(charges.delivery)+(charges.lowOrderFee?" (includes ₹20 below-₹99 fee)":"");
- document.getElementById("total").textContent=money(charges.total);
- document.getElementById("cartItems").className=entries.length?"":"empty";
- document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cart-row"><span>${p.name} × ${cart[p.id]} ${p.unit}</span><strong>${money(p.price*cart[p.id])}</strong></div>`).join(""):"Your basket is empty. Add some fresh vegetables!";
-}
-function getCustomerLocation(){
- const status=document.getElementById("locationStatus");
- if(!navigator.geolocation){status.textContent="Location sharing is not supported by this browser.";return;}
- status.textContent="Getting your delivery location…";
- navigator.geolocation.getCurrentPosition(pos=>{
-  customerCoords={lat:pos.coords.latitude,lng:pos.coords.longitude};
-  const km=haversineKm(SHOP_LAT,SHOP_LNG,customerCoords.lat,customerCoords.lng);
-  status.textContent="Location captured. Straight-line distance from shop: "+km.toFixed(2)+" km.";
-  renderCart();
- },err=>{status.textContent="Could not get location. Allow location access and try again, or contact the shop to confirm the delivery charge.";},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
-}
-function placeOrder(){
- const entries=products.filter(p=>cart[p.id]);const subtotal=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
- if(!entries.length){alert("Please add vegetables to your basket.");return;}
- if(!customerCoords){alert("Please share your delivery location first so we can calculate the delivery charge.");return;}
- const charges=calculateCharges(subtotal);
- const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const address=document.getElementById("address").value.trim();
- if(!name||!phone||!address){alert("Please enter your name, mobile number and full delivery address.");return;}
- if(!/^[0-9+\-\s]{10,15}$/.test(phone)){alert("Please enter a valid mobile number.");return;}
- const lines=entries.map(p=>`• ${p.name}: ${cart[p.id]} ${p.unit} = ₹${p.price*cart[p.id]}`).join("\n");
- const msg=`*NEW ORDER — RK Vegetables*\n\nName: ${name}\nCustomer mobile: ${phone}\nAddress: ${address}\nLandmark: ${document.getElementById("landmark").value.trim()||"Not provided"}\nCustomer coordinates: ${customerCoords.lat}, ${customerCoords.lng}\nShop-to-customer straight-line distance: ${charges.km.toFixed(2)} km\n\n*Items:*\n${lines}\n\nSubtotal: ₹${subtotal}\nBelow-₹99 fee: ₹${charges.lowOrderFee}\nDistance charge: ₹${charges.distanceFee}\n*Delivery total: ₹${charges.delivery}*\n*FINAL PAYABLE: ₹${charges.total}*\nPayment: ${document.getElementById("payment").value}\nInstructions: ${document.getElementById("notes").value.trim()||"None"}\n\nPlease confirm the order and delivery.`;
- window.open("https://wa.me/919773278978?text="+encodeURIComponent(msg),"_blank");
-}
-document.getElementById("search").addEventListener("input",renderProducts);
-document.getElementById("filters").addEventListener("click",e=>{if(e.target.matches("button[data-cat]")){activeCat=e.target.dataset.cat;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));renderProducts();}});
-renderProducts();renderCart();
-</script>
-</body>
-</html>
+const products=[
+{id:1,name:"Potato",hi:"आलू",price:30,unit:"kg",emoji:"🥔",cat:"Daily"},
+{id:2,name:"Onion",hi:"प्याज़",price:40,unit:"kg",emoji:"🧅",cat:"Daily"},
+{id:3,name:"Tomato",hi:"टमाटर",price:30,unit:"kg",emoji:"🍅",cat:"Daily"},
+{id:4,name:"Green Chilli",hi:"हरी मिर्च",price:15,unit:"250 g",emoji:"🌶️",cat:"Daily"},
+{id:5,name:"Coriander",hi:"धनिया",price:15,unit:"250 g",emoji:"🌿",cat:"Leafy"},
+{id:7,name:"Cabbage",hi:"पत्ता गोभी",price:15,unit:"500 g",emoji:"🥬",cat:"Leafy"},
+{id:8,name:"Tuver",hi:"तुवेर",price:20,unit:"250 g",emoji:"🫛",cat:"Daily"},
+{id:9,name:"Cauliflower",hi:"फूलगोभी",price:20,unit:"500 g",emoji:"🥦",cat:"Daily"},
+{id:10,name:"Ginger",hi:"अदरक",price:20,unit:"250 g",emoji:"🫚",cat:"Daily"},
+{id:11,name:"Carrot",hi:"गाजर",price:40,unit:"kg",emoji:"🥕",cat:"Daily"},
+{id:12,name:"Lemon",hi:"नींबू",price:30,unit:"250 g",emoji:"🍋",cat:"Others"},
+{id:13,name:"Drumsticks",hi:"सहजन",price:30,unit:"250 g",emoji:"🌱",cat:"Others"},
+{id:14,name:"Methi",hi:"मेथी",price:15,unit:"250 g",emoji:"🌿",cat:"Leafy"},
+{id:15,name:"Green Peas",hi:"हरी मटर",price:15,unit:"250 g",emoji:"🫛",cat:"Daily"},
+{id:16,name:"Green Garlic",hi:"हरा लहसुन",price:20,unit:"100 g",emoji:"🧄",cat:"Leafy"}
+];
+const cart={};const SHOP_LAT=22.707533,SHOP_LNG=72.856885;let customerCoords=null,activeCat="All",map=null,customerMarker=null,shopMarker=null;
+const money=n=>"₹"+n.toFixed(0);
+function initMap(){if(!window.L)return;map=L.map('map').setView([SHOP_LAT,SHOP_LNG],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);shopMarker=L.marker([SHOP_LAT,SHOP_LNG]).addTo(map).bindPopup('RK Vegetables – Shop location');}
+function renderProducts(){const q=document.getElementById('search').value.toLowerCase();const shown=products.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(`${p.name} ${p.hi}`).toLowerCase().includes(q));document.getElementById('products').innerHTML=shown.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><h3>${p.name} <span class="sub">(${p.hi})</span></h3><div class="sub">Price per ${p.unit}</div><div class="price">${money(p.price)} <span>/ ${p.unit}</span></div>${cart[p.id]?`<div class="qty"><button aria-label="Decrease ${p.name}" onclick="changeQty(${p.id},-1)">−</button><strong>${cart[p.id]} × ${p.unit}</strong><button aria-label="Increase ${p.name}" onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" onclick="changeQty(${p.id},1)">+ Add / जोड़ें</button>`}</article>`).join('');}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderProducts();renderCart();}
+function haversineKm(a,b,c,d){const r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),v=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(v),Math.sqrt(1-v));}
+function calculateCharges(sub){const km=customerCoords?haversineKm(SHOP_LAT,SHOP_LNG,customerCoords.lat,customerCoords.lng):null,distanceFee=km!==null&&km>5?Math.ceil(km-5)*10:0,lowOrderFee=sub>0&&sub<99?20:0;return{km,distanceFee,lowOrderFee,delivery:distanceFee+lowOrderFee,total:sub+distanceFee+lowOrderFee};}
+function renderCart(){const entries=products.filter(p=>cart[p.id]),count=entries.reduce((s,p)=>s+cart[p.id],0),sub=entries.reduce((s,p)=>s+p.price*cart[p.id],0),ch=calculateCharges(sub);document.getElementById('cartCount').textContent=count;document.getElementById('subtotal').textContent=money(sub);document.getElementById('distance').textContent=ch.km===null?'Not provided':ch.km.toFixed(2)+' km';document.getElementById('delivery').textContent=money(ch.delivery)+(ch.lowOrderFee?' (includes ₹20 below-₹99 fee)':'');document.getElementById('total').textContent=money(ch.total);document.getElementById('cartItems').className=entries.length?'':'empty';document.getElementById('cartItems').innerHTML=entries.length?entries.map(p=>`<div class="cart-row"><span>${p.name} (${p.hi}) × ${cart[p.id]} ${p.unit}</span><strong>${money(p.price*cart[p.id])}</strong></div>`).join(''):'Your basket is empty. Add some fresh vegetables!';}
+function getCustomerLocation(){const s=document.getElementById('locationStatus');if(!navigator.geolocation){s.textContent='Location sharing is not supported by this browser.';return;}s.textContent='Getting your delivery location…';navigator.geolocation.getCurrentPosition(pos=>{customerCoords={lat:pos.coords.latitude,lng:pos.coords.longitude};const km=haversineKm(SHOP_LAT,SHOP_LNG,customerCoords.lat,customerCoords.lng);s.textContent='Location captured successfully. Straight-line distance from shop: '+km.toFixed(2)+' km.';if(map){if(customerMarker)map.removeLayer(customerMarker);customerMarker=L.marker([customerCoords.lat,customerCoords.lng]).addTo(map).bindPopup('Customer delivery location').openPopup();L.polyline([[SHOP_LAT,SHOP_LNG],[customerCoords.lat,customerCoords.lng]],{color:'#176b3a'}).addTo(map);map.fitBounds([[SHOP_LAT,SHOP_LNG],[customerCoords.lat,customerCoords.lng]],{padding:[30,30]});}const url=`https://www.google.com/maps/dir/?api=1&destination=${customerCoords.lat},${customerCoords.lng}`;document.getElementById('mapLinkWrap').innerHTML=`<a class="map-link" href="${url}" target="_blank" rel="noopener">Open customer location in Google Maps ↗</a>`;renderCart();},err=>{s.textContent='Could not get location. Allow location access and try again, or contact the shop to confirm the delivery charge.';},{enableHighAccuracy:true,timeout:15000,maximumAge:0});}
+function placeOrder(){const entries=products.filter(p=>cart[p.id]),sub=entries.reduce((s,p)=>s+p.price*cart[p.id],0);if(!entries.length){alert('Please add vegetables to your basket.');return;}if(!customerCoords){alert('Please share your delivery location first so we can calculate delivery charges.');return;}const ch=calculateCharges(sub),name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim();if(!name||!phone||!address){alert('Please enter your name, mobile number and full delivery address.');return;}if(!/^[0-9+\-\s]{10,15}$/.test(phone)){alert('Please enter a valid mobile number.');return;}const lines=entries.map(p=>`• ${p.name} (${p.hi}): ${cart[p.id]} × ${p.unit} = ₹${p.price*cart[p.id]}`).join('\n'),mapUrl=`https://www.google.com/maps/dir/?api=1&destination=${customerCoords.lat},${customerCoords.lng}`;const msg=`*NEW ORDER — RK Vegetables*\n\nName: ${name}\nCustomer mobile: ${phone}\nAddress: ${address}\nLandmark: ${document.getElementById('landmark').value.trim()||'Not provided'}\nCustomer location: ${mapUrl}\nCoordinates: ${customerCoords.lat}, ${customerCoords.lng}\nShop-to-customer straight-line distance: ${ch.km.toFixed(2)} km\n\n*Items:*\n${lines}\n\nSubtotal: ₹${sub}\nBelow-₹99 fee: ₹${ch.lowOrderFee}\nDistance charge: ₹${ch.distanceFee}\n*Delivery total: ₹${ch.delivery}*\n*FINAL PAYABLE: ₹${ch.total}*\nPayment: ${document.getElementById('payment').value}\nInstructions: ${document.getElementById('notes').value.trim()||'None'}\n\nPlease confirm the order and delivery.`;window.open('https://wa.me/919773278978?text='+encodeURIComponent(msg),'_blank');}
+document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('filters').addEventListener('click',e=>{if(e.target.matches('button[data-cat]')){activeCat=e.target.dataset.cat;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));renderProducts();}});initMap();renderProducts();renderCart();
+</script></body></html>
